@@ -1,0 +1,8 @@
+{"personal_information":{"user_id":42,"first_name":"Me","phone_number":"+15550000000"},
+"chats":{"list":[{"name":"Bob Chat","type":"personal_chat","id":7,"messages":[
+{"id":1,"type":"message","date":"2020-09-13T12:26:40","date_unixtime":"1600000000","from":"Bob","from_id":"user7","text":"Hi there","text_entities":[{"type":"plain","text":"Hi there "},{"type":"link","text":"https://example.com"}],"reactions":[{"type":"emoji","count":1,"emoji":"👍","recent":[{"from":"Me","from_id":"user42","date":"2020-09-13T12:30:00"}]}]},
+{"id":2,"type":"message","date":"2020-09-13T12:27:40","date_unixtime":"1600000060","from":"Me","from_id":"user42","text":[{"type":"bold","text":"bold"}," text"],"text_entities":[{"type":"bold","text":"bold"},{"type":"plain","text":" text"},{"type":"italic","text":"it"},{"type":"code","text":"x=1"}],"reply_to_message_id":1},
+{"id":3,"type":"message","date":"2020-09-13T12:28:40","date_unixtime":"1600000120","from":"Bob","from_id":"user7","forwarded_from":"Carol","text":"fwd","text_entities":[{"type":"plain","text":"fwd"}]},
+{"id":4,"type":"message","date":"2020-09-13T12:29:40","date_unixtime":"1600000180","from":"Bob","from_id":"user7","location_information":{"latitude":52.1,"longitude":5.1},"text":"","text_entities":[]},
+{"id":5,"type":"message","date":"2020-09-13T12:30:40","date_unixtime":"1600000240","from":"Me","from_id":"user42","poll":{"question":"Q?","closed":false,"total_voters":1,"answers":[{"text":"A","voters":1,"chosen":true},{"text":"B","voters":0,"chosen":false}]},"text":"","text_entities":[]}
+]}]}}

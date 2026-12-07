@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<smses count="3">
+  <sms protocol="0" address="+15551234567" date="1600000000000" type="1" subject="null" body="Hello from Alice https://example.com/page" toa="null" sc_toa="null" service_center="null" read="1" status="-1" locked="0" date_sent="1600000000000" readable_date="Sep 13, 2020" contact_name="Alice" />
+  <sms protocol="0" address="+15551234567" date="1600000100000" type="2" subject="null" body="Reply &amp; more &lt;tags&gt; &#128512;" toa="null" sc_toa="null" service_center="null" read="1" status="-1" locked="0" date_sent="1600000100000" readable_date="Sep 13, 2020" contact_name="Alice" />
+  <mms date="1600000200000" rr="null" sub="null" ct_t="application/vnd.wap.multipart.related" read_status="null" seen="1" msg_box="1" address="+15551234567" sub_cs="null" resp_st="null" retr_st="null" d_tm="null" text_only="0" exp="null" locked="0" m_id="x" st="null" retr_txt_cs="null" retr_txt="null" creator="null" date_sent="0" read="1" m_size="0" rpt_a="null" ct_cls="null" pri="null" sub_id="1" tr_id="null" resp_txt="null" ct_l="null" m_cls="null" d_rpt="null" v="18" _id="1" m_type="132" readable_date="x" contact_name="Alice">
+    <parts>
+      <part seq="0" ct="text/plain" name="null" chset="106" cd="null" fn="null" cid="&lt;smil&gt;" cl="null" ctt_s="null" ctt_t="null" text="MMS caption text" />
+      <part seq="0" ct="image/png" name="a.png" chset="null" cd="null" fn="null" cid="&lt;a&gt;" cl="a.png" ctt_s="null" ctt_t="null" text="null" data="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" />
+    </parts>
+    <addrs>
+      <addr address="+15551234567" type="137" charset="106" />
+      <addr address="+15550000000" type="151" charset="106" />
+    </addrs>
+  </mms>
+</smses>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<smses count="2">
+  <sms protocol="0" address="+15559990000" date="1600000300000" type="1" body="plain sms" read="1" status="-1" locked="0" date_sent="0" contact_name="(Unknown)" />
+  <mms date="1600000400000" msg_box="2" address="+15551234567~+15559990000" text_only="1" read="1" m_type="128" contact_name="Alice, Dan" sub="Group subject">
+    <parts>
+      <part seq="0" ct="text/plain" chset="106" text="group message" />
+    </parts>
+    <addrs>
+      <addr address="+15550000000" type="137" charset="106" />
+      <addr address="+15551234567" type="151" charset="106" />
+      <addr address="+15559990000" type="151" charset="106" />
+    </addrs>
+  </mms>
+</smses>

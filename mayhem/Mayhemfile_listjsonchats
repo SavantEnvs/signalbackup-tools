@@ -1,0 +1,15 @@
+# Mayhem target `listjsonchats` — a Telegram JSON export (@@) loaded by jsondatabase/ (file read + sqlite json_each/json_extract) and its chats listed.
+#
+# File-input target on the signalbackup-tools CLI, built from upstream's CMake with ASan+UBSan (halting)
+# and DWARF 3 by mayhem/build.sh (no compile-time SanCov; Mayhem instruments the ELF itself). Each input
+# runs in a fresh process. Scratch output goes to /tmp (writable; the image mount is read-only).
+project: savantenvs/signalbackup-tools
+target: listjsonchats
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/listjsonchats/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem-build/signalbackup-tools --listjsonchats @@
+    timeout: 10

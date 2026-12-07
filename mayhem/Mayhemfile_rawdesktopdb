@@ -1,0 +1,20 @@
+# Mayhem target `rawdesktopdb` — an unencrypted Signal Desktop sqlite database (@@, --rawdesktopdb)
+# loaded into memory by desktopdatabase/ and imported by signalbackup/importfromdesktop.cc + dt*.cc
+# (recipients, profiles, quotes, reactions, attachments via desktopattachmentreader, stickers with the
+# sticker-size checks), then exported to HTML. The attachment/sticker files the seed DB points at live
+# in the fixed, read-only --desktopdir mayhem/fixtures/desktop.
+#
+# File-input target on the signalbackup-tools CLI, built from upstream's CMake with ASan+UBSan (halting)
+# and DWARF 3 by mayhem/build.sh (no compile-time SanCov; Mayhem instruments the ELF itself). Each input
+# runs in a fresh process. Scratch output goes to /tmp (writable; the image mount is read-only).
+project: savantenvs/signalbackup-tools
+target: rawdesktopdb
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/rawdesktopdb/testsuite
+
+cmds:
+  # mayhem-lint: ok-image-path (mayhem/fixtures/desktop is only READ, as the Desktop attachment dir)
+  - cmd: /mayhem/mayhem-build/signalbackup-tools --rawdesktopdb @@ --desktopdir /mayhem/mayhem/fixtures/desktop --exportdesktophtml /tmp/sbt-desktop-html --overwrite
+    timeout: 10

@@ -1,0 +1,16 @@
+# Mayhem target `importtelegram` — a Telegram JSON export (@@) imported by signalbackup/importtelegramjson.cc (bodies, styling, replies, reactions, forwards, polls, attachments) into a fixed valid backup (mayhem/fixtures/base.backup, which has a 'self' recipient), then exported to HTML.
+#
+# File-input target on the signalbackup-tools CLI, built from upstream's CMake with ASan+UBSan (halting)
+# and DWARF 3 by mayhem/build.sh (no compile-time SanCov; Mayhem instruments the ELF itself). Each input
+# runs in a fresh process. Scratch output goes to /tmp (writable; the image mount is read-only).
+project: savantenvs/signalbackup-tools
+target: importtelegram
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/importtelegram/testsuite
+
+cmds:
+  # mayhem-lint: ok-image-path (mayhem/fixtures/base.backup is only READ, as the base backup to import into)
+  - cmd: /mayhem/mayhem-build/signalbackup-tools /mayhem/mayhem/fixtures/base.backup 000000000000000000000000000000 --importtelegram @@ --setselfid +15550000000 --exporthtml /tmp/sbt-tg-html --overwrite
+    timeout: 10
